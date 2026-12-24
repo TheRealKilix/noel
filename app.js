@@ -485,41 +485,6 @@ function createGlass() {
   rim.renderOrder = 11;
   globe.add(rim);
 
-  const highlightMaterial = new THREE.MeshBasicMaterial({
-    color: "#f5fbff",
-    transparent: true,
-    opacity: 0.52,
-    depthWrite: false
-  });
-  const leftPoints = [];
-  for (let i = 0; i <= 30; i += 1) {
-    const t = i / 30;
-    const y = -0.68 + t * 1.68;
-    const x = -1.24 + Math.sin(t * Math.PI) * 0.11;
-    const dy = y - globeCenterY;
-    const z = Math.sqrt(Math.max(0, globeRadius * globeRadius - x * x - dy * dy)) + 0.012;
-    leftPoints.push(new THREE.Vector3(x, y, z));
-  }
-  const leftCurve = new THREE.CatmullRomCurve3(leftPoints);
-  const highlight = new THREE.Mesh(new THREE.TubeGeometry(leftCurve, 48, 0.022, 7, false), highlightMaterial);
-  highlight.renderOrder = 12;
-  globe.add(highlight);
-
-  const crownPoints = [];
-  for (let i = 0; i <= 20; i += 1) {
-    const t = i / 20;
-    const x = -0.3 + t * 0.7;
-    const y = 1.78 + Math.sin(t * Math.PI) * 0.05;
-    const dy = y - globeCenterY;
-    const z = Math.sqrt(Math.max(0.03, globeRadius * globeRadius - x * x - dy * dy)) + 0.014;
-    crownPoints.push(new THREE.Vector3(x, y, z));
-  }
-  const crown = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(crownPoints), 32, 0.014, 6, false),
-    new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.5, depthWrite: false })
-  );
-  crown.renderOrder = 12;
-  globe.add(crown);
 }
 
 function createScene() {
