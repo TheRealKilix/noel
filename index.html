@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1a">
+  <meta name="description" content="Une boule à neige de Noël en trois dimensions.">
+  <title>Joyeux Noël, Papa et Maman</title>
+  <link rel="icon" href="./icons/snowglobe.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="Boule à neige de Noël en trois dimensions">
+    <canvas id="globe-canvas" aria-label="Boule à neige 3D avec un village illuminé"></canvas>
+    <div class="music-hint" id="music-hint" role="status" aria-live="polite" hidden>
+      Touchez la boule pour lancer la musique
+    </div>
+    <div class="message" id="message" role="status" aria-live="polite"></div>
+    <div class="fallback" id="fallback" hidden>
+      <div class="fallback-icon" aria-hidden="true">❄</div>
+      <strong>Cette boule a besoin d’un navigateur récent</strong>
+      <span>Ouvre-la dans Chrome ou Safari à jour, avec WebGL activé.</span>
+    </div>
+  </main>
+  <audio id="music" src="./musique/musique.mp3" preload="auto" autoplay loop playsinline></audio>
+  <noscript>Active JavaScript pour faire apparaître la boule à neige en 3D.</noscript>
+</body>
+</html>

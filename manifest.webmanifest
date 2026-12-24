@@ -1,0 +1,20 @@
+{
+  "name": "Joyeux Noël, Papa et Maman",
+  "short_name": "Boule de Noël",
+  "description": "Une boule à neige en trois dimensions.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080d1a",
+  "theme_color": "#080d1a",
+  "icons": [
+    {
+      "src": "./icons/snowglobe.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

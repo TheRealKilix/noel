@@ -1,0 +1,162 @@
+@font-face {
+  font-family: "Caveat";
+  src: url("./fonts/Caveat.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --gold: #f0cc8f;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-width: 320px;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 49%, #1b2944 0%, #111a2e 37%, #090f20 73%, #060a15 100%);
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+}
+
+#stage::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(96vw, 780px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(174 194 228 / 12%), rgb(50 76 117 / 7%) 48%, transparent 72%);
+  content: "";
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#globe-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+#globe-canvas:active {
+  cursor: grabbing;
+}
+
+.music-hint {
+  position: absolute;
+  top: calc(20px + var(--safe-top));
+  left: 50%;
+  max-width: 84vw;
+  padding: 9px 14px;
+  border: 1px solid rgb(247 227 190 / 18%);
+  border-radius: 999px;
+  color: #f3ead8;
+  background: rgb(15 21 37 / 82%);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 23%);
+  font-size: 12px;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+
+.music-hint[hidden] {
+  display: none;
+}
+
+.message {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(89px + var(--safe-bottom));
+  left: 50%;
+  width: min(86vw, 420px);
+  color: #fff0ce;
+  font: 600 clamp(28px, 8vw, 39px)/1.08 "Caveat", cursive;
+  opacity: 0;
+  text-align: center;
+  text-shadow: 0 2px 18px rgb(255 205 128 / 42%), 0 2px 4px #111522;
+  transform: translate(-50%, 10px);
+  transition: opacity 450ms ease, transform 450ms ease;
+  pointer-events: none;
+}
+
+.message.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+  color: #eee7db;
+  background: #0b1120;
+  text-align: center;
+}
+
+.fallback[hidden] {
+  display: none;
+}
+
+.fallback strong {
+  font: 600 18px Georgia, serif;
+}
+
+.fallback span {
+  max-width: 330px;
+  color: #b7bfd0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fallback-icon {
+  color: var(--gold);
+  font-size: 42px;
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .message {
+    bottom: calc(65px + var(--safe-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message {
+    transition-duration: 0.01ms;
+  }
+}
